@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Móia o bico sô!!</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=playfair+Display:ital,wght@0,600;0,700;0.800;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* Arquivo 1: fonte Lobster Regular */
+@font-face {
+  font-family: 'lobster';
+  src: url('fonts/Lobster-Regular.ttf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+00C0-00FF;
+}
+
+/* Arquivo 2: fonte Zefani Uppercase*/
+@font-face {
+  font-family: 'Zefani';
+  src: url('fonts/Zefani_Uppercase_Demo-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+body {
+  font-family: Lora, serif;
+}
+
+/* Borda com Degradê Dourado */
+.golden-border-card {
+  position: relative;
+  border-radius: 28px;
+  padding: 40px;
+}
+.golden-border-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 2.5px;
+  /* Espessura da Borda */
+   background: linear-gradient(135deg, #dfc278 0%, #a2833e 40%, #eada9d 70%, #9e7f3a 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Degradê Dourado/Amarelo no fundo do primeiro card */
+.card-bg-gradient {
+  background: linear-gradient(180deg #fefce8 0%, #fffdf5 40%, #ffffff 100%);
+}
+
+/* Badge com Borda Degradê */
+.golden-badge {
+  position: relative;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 4px 14px;
+  display: inline-block;
+}
+.golden-badge::before {
+  content: "";
+  position:absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: linear-gradient(135deg,#d8b868 0%, #987a36 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; poiter-events: none;
+}
+#menu-catalogo {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+</style>
+<header>
+<body class="bg-white min-h-screen pb-12 text-gray-900">
+  
+  <!-- Cabeçalho Principal -->
+  <header class="relative w-full px-4 py-3 mb-6" 
+  style="background: linear-gradient(to bottom, #e6c56b 20%, #f5df9c 50%, #ffffff 100%);">
+   
+    <div class="flex w-full items-center justify-between">
+    
+  <!-- Logo + Título (esquerda) -->
+  <div class="flex items-center gap-2.5">
+  <img src="Logo.png" alt="Logo" class="w-16 h-16 object-contain">
+  <div class="flex flex-col">
+      <h1 class="text-lg font-bold text-gray-900 leading-none">MÓIA O BICO SÔ!!</h1><span class="text-[10px] text-gray-600 mt-0.5">BARRAQUINHA DO VALE DO PARAÍBA E LIMEIRA</span>
+      </div>
+  </div>
+ <!-- Botâo Menu Hambúrguer (Direita) -->
+  <button onclick="alternarCatalogo()" class="text-gray-800 focus:outline-none p-1 rounded-lg active:bg-gray-100">
+    <svg class="w-6 h-6" fill="none"
+         stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  
+  </div>
+  
+  <!-- Menu do Catálogo (Escondido por Padrão) -->
+  <div id="menu-catalogo" 
+  class="hidden absolute top-full left-0 w-full bg-white shadow-lg border-b border-gray-200 z-[9999] opacity-100">
+    <div class="max-w-md mx-auto py-2 px-4 flex flex-col gap-1 text-sm text-gray-700">
+      <div class="font-bold text-xs uppercase text-gray-400 py-1 tracking-wider">Catálogo</div><a href="cardápio.html" class="py-2 px-3 rounded-lg hover:bg-yellow-50 hover:text-yellow-700 transition">🍹CARDÁPIO</a>
+      <a href="pedido.html" class="py-2 px-3 rounded-lg hover:bg-yellow-50 hover:text-yellow-700 transition">🧾 PEDIDO</a>
+      <a href="avaliações.html" class="py-2 px-3 rounded-lg hover:bg-yellow-50 hover:text-yellow-700 transition">✔ AVALIAÇÕES</a>
+    </div>
+  </div>
+  </header>
+  <!-- Script para Abrir/Fechar o Catálogo -->
+  <script>
+  function alternarCatalogo() {
+    const menu = document.getElementById("menu-catalogo");
+    if (menu) {
+        menu.classList.toggle("hidden");
+    }
+  }
+  </script>
+  
+  <!-- Content contrailer -->
+  <main class="max-w-md mx-auto px-4 pt-5 space-y-5">
+  </div>
+  
+     
+        <!-- Card 1: Main Banner (com fundo degradê dourado/suave) -->
+        <div class="golden-border-card card-bg-gradient shadow-sm">
+            <!-- Badge -->
+            <div class="golden-badge mb-3">
+                <span class="text-[11px] font-black tracking-wide text-black">BARRAQUINHA VALE DO PARAÍBA E LIMEIRA</span></span>
+            </div>
+            <!-- Title -->
+            <h2 class="font-heading text-[40px] font-bold text-black mb-2 leading-snug">
+                CARDÁPIO
+            </h2>
+
+            <!-- Text -->
+            <p class="text-gray-900 text-[13px] leading-relaxed mb-4">
+                DEU VONTADE? ENTÃO VEM CONFERIR! EXPLORE NOSSO CARDÁPIO, CONHEÇA NOSSAS OPÇÕES E ESCOLHA QUAL COMBINA MAIS COM VOÇÊ. AQUI TEM SABOR PARA TODOS OS GOSTOS!
+            </p>
+
+            <!-- Link -->
+<div class="flex justify-end w-full">
+<a href="cardápio.html" class="absolute bottom-3 right-6 text-[#201594] font-bold text-sm hover:underline" style="font-family: 'Lobster', cursive;">SAIBA MAIS &rarr;
+</a>
+</div>
+    
+    </div>
+    </div>
+
+<!-- Card 2: Pedidos -->
+<div class="relative bg-white rounded-[25px] p-5 shadow-sm mb-6" style="border: 3px solid #b89742;">
+  <!-- Title -->
+  <h2 class="font-heading text-[40px] font-bold text-[#9e7f3a] mb-2 leading-snung"
+  style="font-family: 'Zefani', cursive, sans-serif;">PEDIDOS</h2>
+
+ <!-- Text -->
+            <p class="text-gray-900 text-[13px] leading-relaxed mb-4">
+               FAÇA SEU PEDIDO DE FORMA RÁPIDA E PRÁTICA! ESCOLHA SEUS PRODUTOS FAVORITOS, CONFIRA AS OPÇÕES DISPONIVEIS E ENVIE SEU PEDIDO. TUDO PENSADO PARA PROPORCIONAR UMA EXPERIÊNCIA SIMPLES, ORGANIZADA E SEM COMPLICAÇÕES.
+            </p>
+            
+ <!-- Sub Text -->
+           <p class="text-gray-900 text-[17px] font-black leading-relaxed mb-4"
+           style="-webkit-text-stroke: 0.1px #111827;"
+           style="font-family: 'Zefani', cursive, sans-serif;">SEU PEDIDO, DO SEU JEITO!</p>
+           
+            <!-- Link -->
+ <div class="flex justify-end w-full">
+   <a href="pedido.html" class="text-[#201594] font-bold text-sm hover:underline" style="font-family: 'Lobster', cursive;">SAIBA MAIS &rarr;
+   </a>
+   
+ </div>
+</div>
+
+<!-- Card 3: Avaliações -->
+<div class="relative bg-white rounded-[25px] p-5 shadow-sm mb-6" style="border: 3px solid #b89742;">
+  <!-- Title -->
+  <h2 class="font-heading text-[40px] font-bold text-[#9e7f3a] mb-2 leading-snung"
+  style="font-family: 'Zefani', cursive, sans-serif;">AVALIAÇÕES</h2>
+
+ <!-- Text -->
+            <p class="text-gray-900 text-[13px] leading-relaxed mb-4">
+               FAÇA SUA AVALIAÇÃO DE FORMA RÁPIDA! FAÇA SUA AVALIAÇÃO NAS ESTRELAS E ESCREVA OQUE VOCÊ ACHOU NO NOSSOS DRINKS,TIRE FOTO E MANDE PRA GENTE. TUDA AVALIAÇÃO É BEM VINDA POIS IREMOS DEIXAR UMA EXPERIÊNCIA SIMPLES E ORGANIZADA.
+            </p>
+            
+            <!-- Link -->
+ <div class="flex justify-end w-full">
+   <a href="avaliações.html" class="text-[#201594] font-bold text-sm hover:underline" style="font-family: 'Lobster', cursive;">SAIBA MAIS &rarr;
+   </a>
+   
+ </div>
+</div>
+
+<!-- Card 4: Contato -->
+<section class="contato-no-whatsapp" style="margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border-left: 4px solid #2c7a7b;">
+  
+    <!-- Title -->
+  <h2 class="font-heading text-[40px] font-bold text-[#2c7a7b] mb-2 leading-snung"
+  style="font-family: 'Zefani', cursive, sans-serif;">CONTATO</h2>
+
+<h2>Entre em contato conosco e faça sua reclamação!!</h2>
+<p>Se quiser falar com a gente sobre o nosso drink ou sobre a nossa barraquinha, é só mandar uma mensagem por aqui! Estamos á disposição para conversar e responder qualquer dúvida.</p>
+
+<!-- Botão de contato ou Whatsapp para solicitar o livro fisíco -->
+<a href="https://wa.me/5512982983662?text=Olá,%20gostaria%20de%20fazer%20uma%20reclamação,%20ou%20fazer%20um%20elogio%20sobre%20drink%20e%20sobre%20a%20barraca" target="_blank" style="display: flex; alimg-items: center; justify-content: center; gap: 10px; background-color: #27ae60; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+  <img src="WhatsApp.png" alt="WhatsApp" style="width: 24px; heigth: 24px; object-fit: contain;">
+  <span>Entre em Contato conosco (WhatsApp)</span>
+  </a>
+
+  <div class="audio-player" style="margin-top: 30px; padding: 20px;">
+    <label for="audio-leitura" style="display:block; margin-bottom: 8px; font-weight: bold;">Ouça um pouco o samba enredo do noso Racionaval
+    <audio id="audio-leitura" controls style="width: 100%;">
+      <source src="Racionaval2027.mpeg"></audio>
+      </div>
+      </label>
+</section>

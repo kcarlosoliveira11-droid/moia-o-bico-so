@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=playfair+Display:ital,wght@0,600;0,700;0.800;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  </style>
+
+<!-- Arquivo 1: fonte Lobster Regular -->
+<style>
+
+@font-face {
+  font-family: 'lobster';
+  src: url('fonts/Lobster-Regular.ttf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+00C0-00FF;
+}
+</style>
+<!-- Arquivo 2: fonte Zefani Uppercase-->
+<style>
+@font-face {
+  font-family: 'Zefani';
+  src: url('fonts/Zefani_Uppercase_Demo-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+body {
+  font-family: Lora, serif;
+}
+</style>
+<!-- Botão de Voltar -->
+<a href="index.html" class="mt-4 ml-12 inline-flex items-center gap-1 text-[10px] font-bold text-gray-700 bg-white border border-gray-100 px-3 py-1.5 rounded-full shadow-sm hover:bg-gray-100 transition">
+&larr;
+</a>
+<style>
+/* Borda com Degradê Dourado */
+.golden-border-card {
+  position: relative;
+  border-radius: 28px;
+  padding: 40px;
+}
+.golden-border-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 2.5px;
+  /* Espessura da Borda */
+   background: linear-gradient(135deg, #dfc278 0%, #a2833e 40%, #eada9d 70%, #9e7f3a 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Degradê Dourado/Amarelo no fundo do primeiro card */
+.card-bg-gradient {
+  background: linear-gradient(180deg #fefce8 0%, #fffdf5 40%, #ffffff 100%);
+}
+
+/* Badge com Borda Degradê */
+.golden-badge {
+  position: relative;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 4px 14px;
+  display: inline-block;
+}
+.golden-badge::before {
+  content: "";
+  position:absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: linear-gradient(135deg,#d8b868 0%, #987a36 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; poiter-events: none;
+}
+</style>
+
+<body class="bg-white min-h-screen pb-12 text-gray-900">
+  
+  <!-- Card 2: Pedidos -->
+<div class="relative bg-white rounded-[40px] p-6 shadow-sm mb-7 px-14 mx-10 mt-10" style="border: 3px solid #b89742;">
+  <!-- Title -->
+  <h2 class="font-heading text-[30px] font-bold text-[#9e7f3a] mb-2 leading-snung"
+  style="font-family: 'Zefani', cursive, sans-serif;">CARDÁPIO</h2>
+
+ <!-- Text -->
+            <p class="text-gray-900 text-[17px] leading-relaxed mb-4">
+              Drink de Morango ............................................................................................................................................................................................................................ Ticket de R$12,00
+            <p class="text-gray-900 text-[17px] leading-relaxed mb-4">
+              Drink de Abacaxi ............................................................................................................................................................................................................................ Ticket de R$12,00  
+            <p class="text-gray-900 text-[17px] leading-relaxed mb-4">
+              Drink de Maracujá ............................................................................................................................................................................................................................ Ticket de R$12,00
+              
+                <div class="max-w-md mx-auto px-10 pt-10 space-y-10">
+    </div>
+    
+ <!-- Sub Text -->
+           <p class="text-gray-900 text-[17px] font-black leading-relaxed mb-4"
+           style="-webkit-text-stroke: 0.1px #111827;" style="font-family: 'Zefani', cursive, sans-serif;">SEU PEDIDO, DO SEU JEITO!!

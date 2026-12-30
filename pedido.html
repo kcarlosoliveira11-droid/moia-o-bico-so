@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Retiro</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primaria: #987a32;
+            --primaria-escura: #2e250f;
+            --fundo: #f4f6f8;
+            --cartao: #ffffff;
+            --texto: #333333;
+            --borda: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--fundo);
+            color: var(--texto);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--cartao);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            color: var(--primaria-escura);
+        }
+
+        .numero-pedido-banner {
+            background-color: #e8f5e9;
+            border: 2px dashed var(--primaria);
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primaria-escura);
+        }
+
+        .item-cardapio {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .item-info h4 {
+            margin: 0 0 4px 0;
+        }
+
+        .item-info span {
+            color: #666;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: var(--primaria);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primaria-escura);
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secundario {
+            background-color: #555;
+        }
+
+        .btn-largo {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.05rem;
+            margin-top: 15px;
+        }
+
+        .lista-carrinho {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .lista-carrinho li {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--borda);
+        }
+
+        /* Estilo da Câmera */
+        .area-camera {
+            margin-top: 20px;
+            text-align: center;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--borda);
+        }
+
+        video, canvas, #foto-preview {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            background: #000;
+        }
+  
+        /* Estilo do Ticket Final */
+        #tela-ticket {
+            display: none;
+            border: 2px dashed #333;
+            background-color: #fffef0;
+        }
+
+        .aviso-pagamento {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin: 15px 0;
+            border-left: 4px solid #ffeeba;
+        }
+
+        .input-nome {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão de Voltar -->
+    <div>
+        <a href="index.html" style="position: fixed !important; top: 16px !important; left: 16px !important; right: auto !important; bottom: auto !important; margin: 0 !important; z-index: 9999 !important; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: bold; color: #333; background: #fff; border: 1px solid #ddd; padding: 8px 14px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); text-decoration: none;">
+            &larr;
+        </a>
+    </div>
+
+    <!-- TELA 1: FAZER O PEDIDO -->
+    <div class="container" id="tela-pedido">
+        <h1>🍹 Pedidos da nossa Barraca "Móia o Bico Sô"</h1>
+
+        <div class="numero-pedido-banner">
+            Seu Pedido: <span id="num-pedido-display">#0000</span>
+        </div>
+
+        <label for="nome-pessoa"><strong>Seu nome:</strong></label>
+        <input type="text" id="nome-pessoa" class="input-nome" placeholder="Digite seu nome completo">
+
+        <h3 style="margin-top: 20px;">Cardápio</h3>
+        <div id="cardapio">
+            <!-- Os itens são carregados pelo JavaScript -->
+        </div>
+
+        <h3 style="margin-top: 20px;">Seu Carrinho</h3>
+        <ul class="lista-carrinho" id="lista-carrinho">
+            <li style="color: #888;">Nenhum item adicionado ainda.</li>
+        </ul>
+        <div class="total-box">
+            <span>Total:</span>
+            <span id="valor-total">R$ 0,00</span>
+        </div>
+
+        <!-- ÁREA DA FOTO DO LOCAL -->
+        <div class="area-camera">
+            <h3 style="margin-bottom: 5px;">📸 Onde você está no retiro?</h3>
+            <p style="font-size: 0.85rem; color: #666; margin-top: 0;">
+                Tire uma foto de onde você está agora pelo próprio site para a gente te localizar!
+            </p>
+
+            <button type="button" id="btn-abrir-camera" class="btn-secundario" onclick="abrirCamera()">Abrir Câmera</button>
+            <button type="button" id="btn-tirar-foto" style="display:none; background:#987a32;" onclick="tirarFoto()">Tirar Foto</button>
+
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+            <img id="foto-preview" alt="Foto do local">
+        </div>
+
+        <button class="btn-largo" id="btn-finalizar" onclick="gerarTicket()">Gerar o Comprovante do Pedido</button>
+    </div>
+
+    <!-- TELA 2: TICKET PRONTO PARA LEVAR NA BARRACA -->
+    <div class="container" id="tela-ticket">
+        <h2 style="text-align: center;">🎫 COMPROVANTE DO PEDIDO</h2>
+        <div class="numero-pedido-banner" style="background: #fff;">
+            PEDIDO <span id="ticket-numero">#0000</span>
+        </div>
+
+        <p><strong>Nome:</strong> <span id="ticket-nome"></span></p>
+        <ul class="lista-carrinho" id="ticket-itens"></ul>
+        <div class="total-box">
+            <span>Total a pagar:</span>
+            <span id="ticket-total"></span>
+        </div>
+
+        <div style="text-align: center; margin: 16px 0; padding: 12px; background: #fff; border: 2px dashed #8c6d46; border-radius: 10px;">
+            <p style="margin: 0 0 8px; font-weight: bold;">Mostre esse QR Code na barraca:</p>
+            <div id="qr-pedido" style="display: flex; justify-content: center;"></div>
+        </div>
+
+        <div class="aviso-pagamento">
+            <strong>⚠️ Como pagar:</strong><br>
+            Leve o ticket com o valor geral do pedido e mostre o comprovante do pedido para a nossa <strong>barraca</strong> e aproveita a nossa barraca!!!!
+        </div>
+
+        <h4>Foto da sua localização no retiro:</h4>
+        <img id="ticket-foto" style="width: 100%; border-radius: 8px; display: block; border: 1px solid #ccc;">
+
+        <button class="btn-largo" onclick="enviarWhatsApp()" style="background-color: #25d366;">
+            Enviar Resumo no WhatsApp da Organização Da Barraca
+        </button>
+        <button class="btn-largo btn-secundario" onclick="location.reload()">
+            Fazer Novo Pedido
+        </button>
+    </div>
+
+    <script>
+        // 1. EDITE OS ITENS DO CARDÁPIO AQUI
+        const cardapio = [
+            { id: 1, nome: "Drink de Morango", preco: 12.00 },
+            { id: 2, nome: "Drink de Abacaxi", preco: 12.00 },
+            { id: 3, nome: "Drink de Maracujá", preco: 12.00 },
+        ];
+
+        // Gera um número de pedido aleatório (ex: #1042)
+        const numeroPedido = "#" + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("num-pedido-display").innerText = numeroPedido;
+
+        let carrinho = [];
+        let fotoBase64 = null;
+        let streamCamera = null;
+
+        function formatarMoeda(valor) {
+            return `R$ ${Number(valor).toFixed(2).replace('.', ',')}`;
+        }
+
+        // Renderiza o cardápio na tela
+        const divCardapio = document.getElementById("cardapio");
+        cardapio.forEach(item => {
+            divCardapio.innerHTML += `
+                <div class="item-cardapio">
+                    <div class="item-info">
+                        <h4>${item.nome}</h4>
+                        <span>${formatarMoeda(item.preco)}</span>
+                    </div>
+                    <button type="button" onclick="adicionarItem(${item.id})">+ Adicionar</button>
+                </div>
+            `;
+        });
+
+        function adicionarItem(id) {
+            const item = cardapio.find(i => i.id === id);
+            if (!item) return;
+            carrinho.push({ ...item });
+            atualizarCarrinho();
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById("lista-carrinho");
+            const totalEl = document.getElementById("valor-total");
+            lista.innerHTML = "";
+            let total = 0;
+
+            if (carrinho.length === 0) {
+                lista.innerHTML = '<li style="color: #888;">Nenhum item adicionado ainda.</li>';
+            } else {
+                carrinho.forEach((item, index) => {
+                    total += item.preco;
+                    lista.innerHTML += `
+                        <li>
+                            <span>${item.nome} - ${formatarMoeda(item.preco)}</span>
+                            <button type="button" onclick="removerItem(${index})" style="background:#d32f2f; padding:2px 8px; font-size:0.8rem;">X</button>
+                        </li>
+                    `;
+                });
+            }
+
+            totalEl.innerText = formatarMoeda(total);
+        }
+
+        // 2. FUNÇÕES DA CÂMERA INTEGRADA
+        async function abrirCamera() {
+            const video = document.getElementById("video");
+            const preview = document.getElementById("foto-preview");
+            const btnAbrir = document.getElementById("btn-abrir-camera");
+            const btnTirar = document.getElementById("btn-tirar-foto");
+
+            try {
+                streamCamera = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "environment" },
+                    audio: false
+                });
+                video.srcObject = streamCamera;
+                video.style.display = "block";
+                preview.style.display = "none";
+                btnAbrir.style.display = "none";
+                btnTirar.style.display = "inline-block";
+            } catch (err) {
+                alert("Não foi possível acessar a câmera. Verifique as permissões do navegador (em muitos navegadores, a câmera exige HTTPS ou localhost).");
+            }
+        }
+
+        function tirarFoto() {
+            const video = document.getElementById("video");
+            const canvas = document.getElementById("canvas");
+            const preview = document.getElementById("foto-preview");
+            const btnAbrir = document.getElementById("btn-abrir-camera");
+            const btnTirar = document.getElementById("btn-tirar-foto");
+
+            if (!video.videoWidth || !video.videoHeight) {
+                alert("Aguarde a câmera carregar antes de tirar a foto.");
+                return;
+            }
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0);
+
+            fotoBase64 = canvas.toDataURL("image/jpeg", 0.7);
+            preview.src = fotoBase64;
+            preview.style.display = "block";
+            video.style.display = "none";
+
+            if (streamCamera) {
+                streamCamera.getTracks().forEach(track => track.stop());
+                streamCamera = null;
+            }
+
+            btnTirar.style.display = "none";
+            btnAbrir.innerText = "Tirar Outra Foto";
+            btnAbrir.style.display = "inline-block";
+        }
+
+        function montarItensAgrupados() {
+            const mapa = new Map();
+            carrinho.forEach(item => {
+                const atual = mapa.get(item.id);
+                if (atual) {
+                    atual.q += 1;
+                } else {
+                    mapa.set(item.id, { n: item.nome, q: 1, p: item.preco });
+                }
+            });
+            return Array.from(mapa.values());
+        }
+
+        // 3. GERAR TICKET
+        function gerarTicket() {
+            const nome = document.getElementById("nome-pessoa").value.trim();
+
+            if (!nome) {
+                alert("Por favor, digite seu nome.");
+                return;
+            }
+            if (carrinho.length === 0) {
+                alert("Adicione pelo menos um item ao pedido.");
+                return;
+            }
+            if (!fotoBase64) {
+                alert("Por favor, tire a foto de onde você está no retiro antes de gerar o ticket!");
+                return;
+            }
+
+            document.getElementById("ticket-numero").innerText = numeroPedido;
+            document.getElementById("ticket-nome").innerText = nome;
+            document.getElementById("ticket-foto").src = fotoBase64;
+
+            const listaTicket = document.getElementById("ticket-itens");
+            listaTicket.innerHTML = "";
+            let total = 0;
+
+            carrinho.forEach(item => {
+                total += item.preco;
+                listaTicket.innerHTML += `<li><span>${item.nome}</span><span>${formatarMoeda(item.preco)}</span></li>`;
+            });
+
+            document.getElementById("ticket-total").innerText = formatarMoeda(total);
+
+           // Gerar QR Code do pedido (sem depender de biblioteca externa)
+const containerQR = document.getElementById("qr-pedido");
+containerQR.innerHTML = "";
+
+const dadosParaQR = {
+    id: numeroPedido,
+    t: total.toFixed(2),
+    i: montarItensAgrupados(),
+    pg: "Ticket"
+};
+
+const textoQR = JSON.stringify(dadosParaQR);
+
+try {
+    if (typeof QRCode === "function") {
+        new QRCode(containerQR, {
+            text: textoQR,
+            width: 180,
+            height: 180
+        });
+    } else {
+        const imgQR = document.createElement("img");
+        imgQR.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(textoQR);
+        imgQR.alt = "QR Code do pedido";
+        imgQR.width = 180;
+        imgQR.height = 180;
+        imgQR.style.borderRadius = "6px";
+        imgQR.onerror = () => {
+            containerQR.innerHTML = `<span style="color:#a00; font-size:0.85rem;">Pedido ${numeroPedido} — Mostre este comprovante na barraca.</span>`;
+        };
+        containerQR.appendChild(imgQR);
+    }
+} catch (err) {
+    containerQR.innerHTML = '<span style="color:#a00; font-size:0.85rem;">Pedido ${numeroPedido} — Mostre este comprovante na barraca,</span>';
+}
+            // Troca de tela
+            document.getElementById("tela-pedido").style.display = "none";
+            document.getElementById("tela-ticket").style.display = "block";
+            window.scrollTo(0, 0);
+        }
+
+        // 4. ENVIAR PARA O WHATSAPP
+        function enviarWhatsApp() {
+            const numeroWhatsApp = "5512982983662";
+            const nome = document.getElementById("nome-pessoa").value.trim() || "Cliente";
+            const total = document.getElementById("ticket-total").innerText;
+            const codigoPedido = document.getElementById("ticket-numero").innerText.trim() || numeroPedido;
+
+            const itensTexto = carrinho
+                .map(item => `${item.nome} - ${formatarMoeda(item.preco)}`)
+                .join("\n");
+
+            const mensagem = [
+                `*COMPROVANTE DO PEDIDO*`,
+                `*PEDIDO ${codigoPedido}*`,
+                ``,
+                `*Nome:* ${nome}`,
+                `*Itens:*`,
+                itensTexto,
+                ``,
+                `*Total a pagar:* ${total}`,
+                ``,
+                `_Como pagar: Leve o ticket com o valor geral do pedido e mostre o comprovante para a barraca. Vou anexar a foto da localização no retiro._`
+            ].join("\n");
+
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>

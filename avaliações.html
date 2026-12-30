@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliações</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 550px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #f5b301;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* Estilo das Estrelas */
+        .rating-stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .rating-stars input {
+            display: none;
+        }
+
+        .rating-stars label {
+            font-size: 32px;
+            color: #ccc;
+            cursor: pointer;
+            margin: 0;
+            transition: color 0.2s;
+        }
+
+        /* Efeito de hover e seleção */
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label,
+        .rating-stars input:checked ~ label {
+            color: #f5b301;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: none;
+            text-align: center;
+        }
+
+        /* Lista de Avaliações */
+        .review-card {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .review-card:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .review-stars {
+            color: #f5b301;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .review-text {
+            margin: 0;
+            line-height: 1.5;
+            color: #555;
+            word-wrap: break-word;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Deixe sua Avaliação</h2>
+        
+        <form id="reviewForm">
+            <div class="form-group">
+                <label for="userName">Seu Nome:</label>
+                <input type="text" id="userName" placeholder="Digite seu nome antes de avaliar">
+            </div>
+
+            <div class="form-group">
+                <label>Sua Nota:</label>
+                <div class="rating-stars">
+                    <input type="radio" id="star5" name="rating" value="5">
+                    <label for="star5" title="5 estrelas">&#9733;</label>
+                    
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4" title="4 estrelas">&#9733;</label>
+                    
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3" title="3 estrelas">&#9733;</label>
+                    
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2" title="2 estrelas">&#9733;</label>
+                    
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1" title="1 estrela">&#9733;</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="userComment">Seu Comentário:</label>
+                <textarea id="userComment" placeholder="Conte o que você achou..."></textarea>
+            </div>
+
+            <div id="errorMsg" class="error-msg">Por favor, preencha seu nome, escolha uma nota e escreva um comentário.</div>
+
+            <button type="submit">Enviar Avaliação</button>
+        </form>
+    </div>
+
+    <div class="container">
+        <h2>Avaliações Recentes</h2>
+        <div id="reviewsList">
+            <p class="empty-msg">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('reviewForm');
+        const userNameInput = document.getElementById('userName');
+        const userCommentInput = document.getElementById('userComment');
+        const errorMsg = document.getElementById('errorMsg');
+        const reviewsList = document.getElementById('reviewsList');
+
+        // Carrega avaliações salvas no navegador ao abrir a página
+        let reviews = JSON.parse(localStorage.getItem('avaliacoes_salvas')) || [];
+        renderReviews();
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = userNameInput.value.trim();
+            const comment = userCommentInput.value.trim();
+            const ratingSelected = document.querySelector('input[name="rating"]:checked');
+
+            // Validação: exige nome, estrelas e comentário
+            if (!name || !ratingSelected || !comment) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+
+            const newReview = {
+                name: name,
+                rating: parseInt(ratingSelected.value),
+                comment: comment,
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            // Adiciona no topo da lista e salva no localStorage
+            reviews.unshift(newReview);
+            localStorage.setItem('avaliacoes_salvas', JSON.stringify(reviews));
+
+            renderReviews();
+            form.reset();
+        });
+
+        function renderReviews() {
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = '<p class="empty-msg">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>';
+                return;
+            }
+
+            reviewsList.innerHTML = '';
+
+            reviews.forEach(review => {
+                const starsText = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+
+                const card = document.createElement('div');
+                card.className = 'review-card';
+
+                const header = document.createElement('div');
+                header.className = 'review-header';
+
+                const author = document.createElement('span');
+                author.className = 'review-author';
+                author.textContent = review.name;
+
+                const date = document.createElement('span');
+                date.className = 'review-date';
+                date.textContent = review.date;
+
+                header.appendChild(author);
+                header.appendChild(date);
+
+                const stars = document.createElement('div');
+                stars.className = 'review-stars';
+                stars.textContent = starsText;
+
+                const text = document.createElement('p');
+                text.className = 'review-text';
+                text.textContent = review.comment;
+
+                card.appendChild(header);
+                card.appendChild(stars);
+                card.appendChild(text);
+
+                reviewsList.appendChild(card);
+            });
+        }
+    </script>
+
+</body>
+</html>
